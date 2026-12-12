@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Front Lever Simulator - Buon Compleanno Luca!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <h1>Ciao <span class="highlight">Luca</span>!</h1>
+      <p class="subtitle">
+        Benvenuto nel <strong>Front Lever Simulator</strong>.<br>
+        Scegli la propedeutica, dosa la coppia muscolare (&tau;) e mantieni l'orizzontale per <strong>3 secondi</strong>!
+      </p>
+    </header>
+
+    <main class="game-layout">
+      <!-- Pannello controlli -->
+      <section class="controls-card">
+        <div id="pannelloScelta" class="barra-livelli">
+          <span class="label-title">Propedeutica:</span>
+          <div class="btn-group">
+            <button class="btn-opzione attivo" data-scelta="full">Full Front Lever</button>
+            <button class="btn-opzione" data-scelta="tuck">Tuck Front Lever</button>
+          </div>
+        </div>
+
+        <p id="desc-propedeutica" class="descrizione-livello">
+          Corpo completamente esteso
+        </p>
+
+        <div class="slidecontainer">
+          <div class="slider-header">
+            <label for="myRange">Forza applicata:</label>
+            <span class="value-badge"><span id="demo">50</span> Nm</span>
+          </div>
+          <input type="range" min="0" max="700" value="50" class="slider" id="myRange">
+          <div class="slider-ticks">
+            <span>0 Nm</span>
+            <span>350 Nm</span>
+            <span>700 Nm</span>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="tel-box">
+            <span class="tel-label">Angolo attuale</span>
+            <span class="tel-val" id="angle-display">0°</span>
+          </div>
+          <div class="tel-box">
+            <span class="tel-label">Tenuta target (90°)</span>
+            <span class="tel-val" id="hold-display">0.0 / 3.0 s</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Area di disegno centrata -->
+      <section class="canvas-card">
+        <canvas id="front-lever"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <!-- Finestra di vittoria -->
+  <dialog id="successMessage">
+    <div class="modal-content">
+      <div class="trophy">🏆🎉</div>
+      <p class="win-sub">Complimenti, hai vinto!</p>
+      <h2 class="win-big">BUON COMPLEANNO LUCA!</h2>
+      <p class="win-desc">Esecuzione impeccabile da vero calisthenico!</p>
+      <button id="closeWindow" class="btn-primary">Continua a giocare</button>
+    </div>
+  </dialog>
+
+</body>
+</html>
